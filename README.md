@@ -9,19 +9,23 @@ Start with the [seven-slide overview](presentation/QuoteTrace.pdf). For the side
 ## How the pipeline works
 
 ```mermaid
-flowchart LR
-    A["Upload quote PDF"] --> B["Extract quote details"]
-    B --> C{"Do the totals match?"}
-    C -->|"Yes"| D["Keep the accepted total"]
-    C -->|"Mismatch or missing data"| E["Flag for review and leave accepted total blank"]
-    D --> F["Download JSON record"]
-    E --> F
-    F -.-> G["Sample Excel mapping"]
+flowchart TD
+    A["1. Upload a quote PDF"] --> B["2. PyMuPDF reads each page"]
+    B -->|Enough text| D["3. Python organises the fields"]
+    B -->|Little or no text| C["Tesseract OCR reads the page image"]
+    C --> D
+    D --> E["4. Check the amounts and flag discrepancies"]
+    E --> F["5. Export a JSON file"]
+    E -.->|Optional, with consent| G["Gemini suggests checks for a reviewer"]
+    G -.->|Include suggestions| F
+    F -.-> H["Example use · Populate an Excel workbook"]
 ```
 
-1. **Read the quote.** Upload a PDF. QuoteTrace reads the text and looks for the supplier, quote reference, expiry date, subtotal, tax and printed total.
-2. **Check the figures.** The app compares the printed total with the subtotal plus tax. Select a page reference to see where a value came from. If the numbers disagree, the app flags the quote for review.
-3. **Export the result.** Download a structured record with the extracted values, page references and any review flags. The demo maps those records to Excel. In a pilot, we can agree on the columns your team needs and test a handoff to an existing workflow.
+1. **Upload the file.** The app checks the PDF’s size, page count and password protection, then processes it in memory.
+2. **Read each page.** PyMuPDF extracts embedded text. If a page contains fewer than 20 characters after removing whitespace, QuoteTrace tries Tesseract optical character recognition (OCR) to read the words in the page image.
+3. **Organise the data.** Python rules use labels and page layout to find the supplier, quote ID, expiry date, subtotal, tax and total. They standardise dates and amounts and keep a reference to the source page.
+4. **Check the result.** Python compares the printed total with subtotal plus tax. It flags missing or conflicting values and withholds totals it cannot verify. With your consent, the Gemini language model can also review up to three pages for unclear labels, inconsistent formatting or unusual payment instructions. Its suggestions leave the extracted amounts unchanged.
+5. **Export the record.** The app creates a JSON file containing the fields, source references, checks and any AI suggestions. The [sample workbook](presentation/QuoteTrace-sample.xlsx) shows how those values can populate Excel columns.
 
 In the demo, a fictional quote prints **NZ$150**, but its subtotal and tax add up to **NZ$115**. QuoteTrace keeps both figures visible and leaves the accepted total blank, so a reviewer can follow up with the supplier. [See the sample quote](eval/fixtures/discrepancy.pdf)
 
