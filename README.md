@@ -1,6 +1,30 @@
 # QuoteTrace
 
-Review a supplier quote alongside its source PDF. Every recognised field carries a one-based page reference. Select the page badge to see its source and export JSON to inspect the decision.
+**Turn supplier quotes into data your team can review and reuse.** QuoteTrace is an early prototype for teams that retype values from PDFs or reconcile quote totals by hand. We’re looking for teams interested in testing whether it can reduce that work in a real workflow.
+
+## See the result
+
+Start with the [seven-slide overview](presentation/QuoteTrace.pdf). For the side-by-side examples, download the [interactive presentation](presentation/QuoteTrace.html) and open it in a browser. The [sample Excel workbook](presentation/QuoteTrace-sample.xlsx) shows what a handoff to a spreadsheet could look like.
+
+## How the pipeline works
+
+1. **Read the quote.** Upload a PDF. QuoteTrace reads the text and looks for the supplier, quote reference, expiry date, subtotal, tax and printed total.
+2. **Check the figures.** The app compares the printed total with the subtotal plus tax. Select a page reference to see where a value came from. If the numbers disagree, the app flags the quote for review.
+3. **Export the result.** Download a structured record with the extracted values, page references and any review flags. The demo maps those records to Excel. In a pilot, we can agree on the columns your team needs and test a handoff to an existing workflow.
+
+In the demo, a fictional quote prints **NZ$150**, but its subtotal and tax add up to **NZ$115**. QuoteTrace keeps both figures visible and leaves the accepted total blank, so a reviewer can follow up with the supplier. [See the sample quote](eval/fixtures/discrepancy.pdf)
+
+The prototype targets simple English-language NZD quotes. The invoice example shows where the current rules need work when shipping or other charges affect the total. Excel is a sample mapping. Make and n8n are possible integration options for a future pilot.
+
+## Work with us
+
+**Bring one document your team handles often.** A redacted or fictional example and a blank copy of your usual output are enough for a first discussion. Tell us which fields people retype, what they check by hand and where the results go.
+
+Together, we’ll choose the fields to capture, agree on what needs human review and sketch the output in your format. If the sample looks useful, we can scope a pilot and compare the results with manual entry on fresh documents. We’ll measure field accuracy, how often a document needs review and how much staff time the workflow takes. The goal is to give your team enough evidence to decide whether to expand.
+
+To start, reply to the person who shared this repository or [open a GitHub issue](https://github.com/xiexie0910/extract_pipeline/issues/new) with a brief description of the workflow. GitHub issues are public, so share client documents through a channel we agree on together.
+
+---
 
 ## Run locally
 
@@ -41,7 +65,3 @@ python benchmark.py payments
 For the separate Chromium check, install Playwright and use a system Chromium or run `python -m playwright install chromium`. Then run `python browser_check.py`. Only the Gemini HTTP transport is mocked.
 
 See the [feature map](docs/FEATURES.md), [evaluation guide](eval/README.md), [glossary](GLOSSARY.md) and [measured results](docs/AUDIT.md). This rebuild defines its own version 1 export. The original v3 files and pins were unavailable for comparison.
-
-## Client presentation
-
-Open [QuoteTrace.html](presentation/QuoteTrace.html) locally in a browser for the interactive demo. The [PDF](presentation/QuoteTrace.pdf) and [sample workbook](presentation/QuoteTrace-sample.xlsx) are ready to share. The examples use fictional data. See [benchmark credits](eval/README.md) for sources.
