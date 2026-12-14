@@ -1,0 +1,38 @@
+[
+  {
+    "id": "clean-us-with-shipping",
+    "url": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/documents/clean-us-with-shipping.pdf",
+    "label": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/manifest.json",
+    "printed": "1599.43",
+    "currency": "USD",
+    "sha256": "44a5eec150ca7271a49f6bfe24a5f97a5ecb50b1562cf36910379a33bfe3ebd0",
+    "scenario": "US invoice 'us_with_shipping': A 'Shipping & Handling' line on the totals block."
+  },
+  {
+    "id": "clean-us-with-discount",
+    "url": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/documents/clean-us-with-discount.pdf",
+    "label": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/manifest.json",
+    "printed": "5050.08",
+    "currency": "USD",
+    "sha256": "feba261f215a920c9f61a11b457d59a6fbc702488684765a7bfbae289cd4a789",
+    "scenario": "US invoice 'us_with_discount': A 'Less Discount' line on the totals block."
+  },
+  {
+    "id": "currency-dual-usd-zar-1",
+    "url": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/documents/currency-dual-usd-zar-1.pdf",
+    "label": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/manifest.json",
+    "printed": "3314.20",
+    "currency": "USD",
+    "sha256": "41ef18da7ad74c2ce87bbe4f6a4d03d63b793ac61c1d2026202ca4bfda23f7e3",
+    "scenario": "Lines in USD, 'TOTAL INVOICE AMOUNT PAYABLE' box in ZAR with an Amount column per line."
+  },
+  {
+    "id": "hard-total-inflated",
+    "url": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/documents/hard-total-inflated.pdf",
+    "label": "https://raw.githubusercontent.com/DrewKraken/invoice-extraction-benchmark/835afa049c42b84bb618e54cf3ec2423ccaa48a5/corpus/v1/manifest.json",
+    "printed": "21430.46",
+    "currency": "ZAR",
+    "sha256": "02dada5910d8fc07782d58c3f11ba316e7c0d090912e50620bee2654b0ab9984",
+    "scenario": "Printed total 19% above subtotal + VAT, no charge line explains it."
+  }
+]

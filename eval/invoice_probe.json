@@ -1,0 +1,62 @@
+[
+  {
+    "id": "INV-2026-0001",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0001.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "248054.76",
+    "correct": "248054.76",
+    "currency": "EUR",
+    "scenario": "correct",
+    "sha256": "da73dab8387d21829223478881ca03207f3e78255e1a50d690e86ca80ec9c275"
+  },
+  {
+    "id": "INV-2026-0002",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0002.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "188813.24",
+    "correct": "183313.83",
+    "currency": "EUR",
+    "scenario": "total_error",
+    "sha256": "087454d2e93fb69680d2d45e0560e9ef181435bf8ef518616eef44da8c4b16ef"
+  },
+  {
+    "id": "INV-2026-0004",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0004.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "218494.80",
+    "correct": "222953.88",
+    "currency": "EUR",
+    "scenario": "total_error",
+    "sha256": "6c37cfe300228acabd54cc71aed0d67bcc166ad37d878d5308f93f3d912fdd0d"
+  },
+  {
+    "id": "INV-2026-0006",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0006.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "14856.50",
+    "correct": "14856.50",
+    "currency": "EUR",
+    "scenario": "subtotal_error",
+    "sha256": "06e5a3192481cf9e3e104712973411f7ab5f28d35b101021eec4521e58c07325"
+  },
+  {
+    "id": "INV-2026-0045",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0045.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "398982.30",
+    "correct": "411321.96",
+    "currency": "EUR",
+    "scenario": "total_error",
+    "sha256": "1eea847426348d1fcad117bc970f96bc70049104286b337458e405df261320e2"
+  },
+  {
+    "id": "INV-2026-0057",
+    "url": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/pdf/INV-2026-0057.pdf",
+    "label": "https://huggingface.co/datasets/jngb-labs/InvoiceBenchmark/resolve/f0699d8c94468fb2fefaa22f669684b22e68c3d3/output/manifest.csv",
+    "printed": "156103.31",
+    "correct": "157680.11",
+    "currency": "EUR",
+    "scenario": "total_error",
+    "sha256": "be85d545bb5bac861e94b4e8c6e6ff694fafa36ed1650448102cd40ed5bd3bba"
+  }
+]

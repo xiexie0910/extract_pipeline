@@ -1,0 +1,29 @@
+[
+  {
+    "id": "Template1_Instance1",
+    "sha256": "8f31da42a65846bc22f59a141f121f2b86443e41d8dc6af64fcac59c0f742216",
+    "source": "https://doi.org/10.5281/zenodo.10371464",
+    "image": "images/Template1_Instance1.jpg",
+    "label": "Annotations/Original_Format/Template1_Instance1.json",
+    "label_sha256": "d2ff9b00016022ba7e00cc5f9111206ece517e9ad70b535b1e4d946adddb3c5c",
+    "subtotal": "1302.22"
+  },
+  {
+    "id": "Template17_Instance1",
+    "sha256": "23988e4b0ab80fb403bdc62b604fe525740b236a85bc564d439d6297dcfabbdb",
+    "source": "https://doi.org/10.5281/zenodo.10371464",
+    "image": "images/Template17_Instance1.jpg",
+    "label": "Annotations/Original_Format/Template17_Instance1.json",
+    "label_sha256": "7a3a1d7273daaec355b78b2096286dfc251143147461699264c512b5321ca9e0",
+    "subtotal": "565.50"
+  },
+  {
+    "id": "Template39_Instance1",
+    "sha256": "032d466939bd992957035aeadb4eee3b751e60061e67e56a2976c933590ab209",
+    "source": "https://doi.org/10.5281/zenodo.10371464",
+    "image": "images/Template39_Instance1.jpg",
+    "label": "Annotations/Original_Format/Template39_Instance1.json",
+    "label_sha256": "8995bc0d6f0d46861bf6097c2e5d3c9e78e830e7416f7490f817e237dd8e5c03",
+    "subtotal": "698.43"
+  }
+]

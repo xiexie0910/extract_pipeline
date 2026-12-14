@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "supplier": "Tern Print Studio",
+    "quote_id": "TP-2674",
+    "valid_until": "2026-06-30",
+    "subtotal": null,
+    "tax": null,
+    "total": null
+  },
+  "observed_total": null,
+  "computed_total": null,
+  "flags": [
+    {
+      "code": "invalid",
+      "message": "Check the format of subtotal.",
+      "field": "subtotal"
+    },
+    {
+      "code": "invalid",
+      "message": "Check the format of tax.",
+      "field": "tax"
+    },
+    {
+      "code": "invalid",
+      "message": "Check the format of total.",
+      "field": "total"
+    }
+  ]
+}

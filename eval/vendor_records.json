@@ -1,0 +1,38 @@
+{
+  "forest-usual": {
+    "supplier": "Fern Display",
+    "reference": "FERN-A",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  },
+  "forest-verified": {
+    "supplier": "Fern Display",
+    "reference": "FERN-B",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  },
+  "forest-bypass": {
+    "supplier": "Fern Display",
+    "reference": "FERN-A",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  },
+  "ridge-usual": {
+    "supplier": "Ridge Lettering",
+    "reference": "RIDGE-A",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  },
+  "ridge-verified": {
+    "supplier": "Ridge Lettering",
+    "reference": "RIDGE-B",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  },
+  "ridge-bypass": {
+    "supplier": "Ridge Lettering",
+    "reference": "RIDGE-A",
+    "verified": true,
+    "source": "Fictional vendor register, independently confirmed by phone"
+  }
+}

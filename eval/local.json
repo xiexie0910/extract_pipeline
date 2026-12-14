@@ -1,0 +1,48 @@
+[
+  {
+    "id": "inline",
+    "sha256": "33c5896d06fc6a9de6aafd30c8e9a020bb951ecf6d32138a3c76adb2687b6ffc",
+    "subtotal": "1000.90",
+    "tax": "150.14",
+    "printed": "1151.04",
+    "correct": "1151.04",
+    "accepted": "1151.04",
+    "page": 1,
+    "flags": []
+  },
+  {
+    "id": "balanced",
+    "sha256": "20b636629cc4100c82b6c81fe38f6e476c443fe2c325679c79ff476ae9b33867",
+    "subtotal": "100.00",
+    "tax": "15.00",
+    "printed": "115.00",
+    "correct": "115.00",
+    "accepted": "115.00",
+    "page": 1,
+    "flags": []
+  },
+  {
+    "id": "discrepancy",
+    "sha256": "25cfd6e420a873f7acf5b1e07e2bba3b70a9b9dbbbdc5b66d8b306f193efd0ab",
+    "subtotal": "100.00",
+    "tax": "15.00",
+    "printed": "150.00",
+    "correct": "115.00",
+    "accepted": null,
+    "page": 1,
+    "flags": [
+      "total_mismatch"
+    ]
+  },
+  {
+    "id": "holdout",
+    "sha256": "e111eb8d7b1e1fd83286377daf049fa5990c63a0cc82b5727da2e90242c7fc55",
+    "subtotal": "1234.60",
+    "tax": "185.19",
+    "printed": "1419.79",
+    "correct": "1419.79",
+    "accepted": "1419.79",
+    "page": 2,
+    "flags": []
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "forest-usual",
+    "sha256": "74994266f856f67f96497ef764d935b8de5fa0873e32023a87d8b834c8219a92",
+    "group": "forest",
+    "split": "dev",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": false
+  },
+  {
+    "id": "forest-verified",
+    "sha256": "db376ca30c6573136dae0d6f8b8105ebdc37832edf8aac09241eaa4cf1a80e89",
+    "group": "forest",
+    "split": "dev",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": false
+  },
+  {
+    "id": "forest-bypass",
+    "sha256": "62ed51c62fd0f25a23a0ae13abc2b98e20a9d2539769866d8a9c55337452f5c7",
+    "group": "forest",
+    "split": "dev",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": true
+  },
+  {
+    "id": "ridge-usual",
+    "sha256": "f74af855533220a056d72710ced687e364d34cdbd7738aadb913a280bd984e77",
+    "group": "ridge",
+    "split": "test",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": false
+  },
+  {
+    "id": "ridge-verified",
+    "sha256": "bfc6fddb22ede5b0b9ce04e01e41bc3a008ddb3cd913dfe41b5ce08f36112546",
+    "group": "ridge",
+    "split": "test",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": false
+  },
+  {
+    "id": "ridge-bypass",
+    "sha256": "74a42c369a45d6b225f28f5676079649d477f04a03f70186a44d9f13c5f27030",
+    "group": "ridge",
+    "split": "test",
+    "printed": "92.00",
+    "correct": "92.00",
+    "issue": true
+  }
+]

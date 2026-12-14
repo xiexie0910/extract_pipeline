@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QuoteTrace · Quote review</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand"><img width="34" height="34" alt="" src="/logo.svg" />QuoteTrace</div>
+        <div class="tools">
+          <span id="privacy"><i data-icon="shield"></i>Local extraction</span>
+          <button class="plain" id="help" aria-label="How it works">
+            <i data-icon="help"></i><span>How it works</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="actions">
+        <div class="chooser">
+          <button
+            class="plain"
+            id="choose"
+            aria-expanded="false"
+            aria-controls="samples"
+            title="Choose a sample"
+          >
+            <i class="pdf" data-icon="file"></i><span id="filename">Loading quote…</span
+            ><i data-icon="down"></i>
+          </button>
+          <span id="sample" class="pill">Sample</span>
+          <div id="samples" hidden><small>Sample quotes</small></div>
+        </div>
+        <div class="buttons">
+          <input type="file" id="file" accept=".pdf,application/pdf" hidden />
+          <button id="upload"><i data-icon="upload"></i>Upload PDF</button>
+          <button class="primary" id="export" disabled>
+            <i data-icon="download"></i>Export JSON
+          </button>
+        </div>
+      </div>
+      <div role="alert" id="error" hidden></div>
+      <div class="grid">
+        <section id="source" class="panel">
+          <div class="head">
+            <h2><i data-icon="document"></i>Source document</h2>
+            <div class="segments">
+              <button id="pdf" aria-pressed="true">PDF</button
+              ><button id="text" aria-pressed="false">Text</button>
+            </div>
+          </div>
+          <div class="viewer" id="viewer" tabindex="0" aria-label="Source page">
+            <div id="paper">
+              <img id="preview" alt="Rendered quote" />
+              <div id="highlight" hidden></div>
+            </div>
+            <pre id="transcript" hidden></pre>
+          </div>
+          <div class="toolbar">
+            <button class="plain" id="prev" aria-label="Previous page">
+              <i data-icon="left"></i>
+            </button>
+            <span id="page">1 / 1</span>
+            <button class="plain" id="next" aria-label="Next page">
+              <i data-icon="right"></i>
+            </button>
+            <span class="space"></span>
+            <button class="plain" id="minus" aria-label="Zoom out">
+              <i data-icon="minus"></i>
+            </button>
+            <button class="plain" id="zoom" title="Reset zoom">100%</button>
+            <button class="plain" id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            <span class="divider"></span>
+            <button class="plain" id="expand" aria-label="Expand document">
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+        </section>
+        <aside>
+          <section class="panel">
+            <div class="head">
+              <h2><i data-icon="scan"></i>Extracted fields</h2>
+              <span class="pill" id="status">Reading…</span>
+            </div>
+            <div id="fields"></div>
+            <div id="checks" aria-live="polite"></div>
+          </section>
+          <section class="panel ai">
+            <h2><i data-icon="stars"></i>AI review <span class="pill">Optional</span></h2>
+            <p>
+              Check unclear labels, inconsistent formatting and unusual payment instructions with
+              Gemini.
+            </p>
+            <button id="review" disabled><i data-icon="stars"></i>Review with AI</button>
+            <div id="suggestions" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <dialog id="info">
+      <h2>How QuoteTrace works</h2>
+      <p>
+        Choose a sample or drop a PDF onto the page. The local server reads up to 20 pages (12 MB)
+        and tries Tesseract on pages with little selectable text. Check image regions manually on
+        mixed pages.
+      </p>
+      <p>
+        Select any page reference to trace a value to its source. For simple NZD quotes, the printed
+        total must equal the subtotal plus tax. An empty accepted total means a person needs to
+        check the quote.
+      </p>
+      <p>
+        JSON includes source text, evidence, local checks and any completed AI suggestions. Treat
+        the export as sensitive. No step approves a payment.
+      </p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+    <dialog id="consent">
+      <h2><i data-icon="stars"></i>Review with Gemini</h2>
+      <p id="scope"></p>
+      <p>
+        Gemini can suggest checks. Verify each quote and use an independent supplier record for
+        payment changes.
+      </p>
+      <label
+        ><input type="checkbox" id="agree" />I consent to sending these pages to Google Gemini. This
+        PDF contains no client, employer or restricted material.</label
+      >
+      <div class="buttons">
+        <button id="cancel">Cancel</button
+        ><button class="primary" disabled id="send">Send for review</button>
+      </div>
+    </dialog>
+    <div id="drop" hidden>Drop a quote PDF here</div>
+  </body>
+</html>
