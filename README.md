@@ -1,47 +1,65 @@
 # QuoteTrace
 
-**Turn supplier quotes into data your team can review and reuse.** QuoteTrace is an early prototype for teams that retype values from PDFs or reconcile quote totals by hand. We’re looking for teams interested in testing whether it can reduce that work in a real workflow.
+**How much time does your team spend copying supplier quotes into a spreadsheet and checking the totals?** We built QuoteTrace to see how much of that work a computer can handle and where a person still needs to step in.
 
-## See the result
+The prototype reads a PDF, organises six fields and checks the arithmetic. Your team can trace each figure back to the source page and see which amounts need a second look.
 
-Start with the [seven-slide overview](presentation/QuoteTrace.pdf). For the side-by-side examples, download the [interactive presentation](presentation/QuoteTrace.html) and open it in a browser. The [sample Excel workbook](presentation/QuoteTrace-sample.xlsx) shows what a handoff to a spreadsheet could look like.
+[View the seven-slide overview](presentation/QuoteTrace.pdf) · [See the Excel example](presentation/QuoteTrace-sample.xlsx) · [Explore a pilot with us](#work-with-us)
+
+## See a NZ$35 discrepancy from PDF to Excel
+
+1. **Open the [sample quote](eval/fixtures/discrepancy.pdf).** The supplier lists NZ$100 for printing and NZ$15 in tax. The printed total is NZ$150.
+2. **Check the result.** QuoteTrace calculates NZ$115 and flags the NZ$35 difference. A reviewer can check the original page and ask the supplier to confirm the amount.
+3. **Look at row 6 in the [sample workbook](presentation/QuoteTrace-sample.xlsx).** You can see both figures side by side. The **Accepted** cell stays blank, so anyone using the spreadsheet can see that the amount needs review.
+
+To compare the original documents with the app’s results, [download the interactive demo](https://github.com/xiexie0910/extract_pipeline/raw/refs/heads/main/presentation/QuoteTrace.html) and open it in a browser. Select either image on slides 2, 3 or 5 to enlarge it.
 
 ## How the pipeline works
 
 ```mermaid
 flowchart TD
-    A["1. Upload a quote PDF"] --> B["2. PyMuPDF reads each page"]
-    B -->|Enough text| D["3. Python organises the fields"]
+    A["Upload a supplier quote PDF"] --> B["PyMuPDF reads each page"]
+    B -->|Text available| D["Python organises six fields"]
     B -->|Little or no text| C["Tesseract OCR reads the page image"]
     C --> D
-    D --> E["4. Check the amounts and flag discrepancies"]
-    E --> F["5. Export a JSON file"]
-    E -.->|Optional, with consent| G["Gemini suggests checks for a reviewer"]
-    G -.->|Include suggestions| F
-    F -.-> H["Example use · Populate an Excel workbook"]
+    D --> E["Check totals and flag missing or conflicting values"]
+    E --> F["Export a structured JSON file"]
+    E -.->|Optional, with consent| G["Gemini suggests additional checks"]
+    G -.-> F
+    F -.-> H["Example use · Fill an Excel row"]
 ```
 
-1. **Upload the file.** The app checks the PDF’s size, page count and password protection, then processes it in memory.
-2. **Read each page.** PyMuPDF extracts embedded text. If a page contains fewer than 20 characters after removing whitespace, QuoteTrace tries Tesseract optical character recognition (OCR) to read the words in the page image.
-3. **Organise the data.** Python rules use labels and page layout to find the supplier, quote ID, expiry date, subtotal, tax and total. They standardise dates and amounts and keep a reference to the source page.
-4. **Check the result.** Python compares the printed total with subtotal plus tax. It flags missing or conflicting values and withholds totals it cannot verify. With your consent, the Gemini language model can also review up to three pages for unclear labels, inconsistent formatting or unusual payment instructions. Its suggestions leave the extracted amounts unchanged.
-5. **Export the record.** The app creates a JSON file containing the fields, source references, checks and any AI suggestions. The [sample workbook](presentation/QuoteTrace-sample.xlsx) shows how those values can populate Excel columns.
+- **Read the document.** PyMuPDF reads text directly from the PDF. On pages with very little text, QuoteTrace tries optical character recognition (OCR) to read words and numbers from the image.
+- **Organise and check the figures.** Python rules identify the supplier, quote ID, expiry date, subtotal, tax and total. They standardise dates and amounts, keep page references and compare the printed total with subtotal plus tax.
+- **Review exceptions.** Select a page reference to check a value. With your consent, the Gemini language model can also flag unclear labels, inconsistent formatting or unusual payment instructions. Its suggestions leave the amounts unchanged.
+- **Reuse the result.** The app exports a JSON file, a structured record other software can read. We used four exports to build the Excel example. A pilot could test adding rows to your tracker or routing flagged records to a reviewer through Make or n8n.
 
-In the demo, a fictional quote prints **NZ$150**, but its subtotal and tax add up to **NZ$115**. QuoteTrace keeps both figures visible and leaves the accepted total blank, so a reviewer can follow up with the supplier. [See the sample quote](eval/fixtures/discrepancy.pdf)
+## What we’ve tested
 
-The prototype targets simple English-language NZD quotes. The invoice example shows where the current rules need work when shipping or other charges affect the total. Excel is a sample mapping. Make and n8n are possible integration options for a future pilot.
+The prototype currently supports simple English-language quotes in New Zealand dollars. In a small test, it read the printed total correctly on **all four fictional quotes**. Three totals matched the arithmetic. It flagged the fourth for the discrepancy shown above.
+
+On ten public invoice examples, it read **two printed totals correctly** and withheld all ten from acceptance. Charges such as shipping and discounts need additional rules. These results help us choose what to test on your documents. [See the test results](docs/AUDIT.md)
 
 ## Work with us
 
-**Bring one document your team handles often.** A redacted or fictional example and a blank copy of your usual output are enough for a first discussion. Tell us which fields people retype, what they check by hand and where the results go.
+**Which document would you like to stop retyping?** Start with one recurring task. Tell us roughly how many documents you handle, which fields you copy and where the information goes.
 
-Together, we’ll choose the fields to capture, agree on what needs human review and sketch the output in your format. If the sample looks useful, we can scope a pilot and compare the results with manual entry on fresh documents. We’ll measure field accuracy, how often a document needs review and how much staff time the workflow takes. The goal is to give your team enough evidence to decide whether to expand.
+> “We receive about 80 quotes a month. We copy supplier names, expiry dates and totals into Excel. Checking revised quotes takes the most time.”
 
-To start, reply to the person who shared this repository or [open a GitHub issue](https://github.com/xiexie0910/extract_pipeline/issues/new) with a brief description of the workflow. GitHub issues are public, so share client documents through a channel we agree on together.
+[Start a conversation on GitHub](https://github.com/xiexie0910/extract_pipeline/issues/new?title=Explore%20a%20document%20workflow&body=We%20process%20roughly%20___%20documents%20per%20month.%0AWe%20copy%20___%20from%20___%20into%20___.%0AThe%20step%20that%20takes%20the%20most%20time%20is%20___.%0AWe%20need%20a%20person%20to%20check%20___.%0A%0APlease%20keep%20this%20public%20description%20general%20and%20leave%20out%20attachments%20and%20confidential%20details.) or reply to the person who shared this project. GitHub issues are public. Keep the description general and arrange a private channel with us before sharing any files.
 
----
+### What we’d do together
 
-## Run locally
+1. **Walk through one example.** Bring a fictional or redacted document and a blank copy of your spreadsheet or form. Together we’ll identify the fields your team needs and the decisions a person should make.
+2. **Review a sample in your format.** We’ll show how the extracted values fit your columns, where the original figures came from and how exceptions would appear to a reviewer.
+3. **Decide whether to run a pilot.** If the sample looks useful, we’ll agree on targets and compare QuoteTrace with manual entry on fresh documents. We’ll measure time per document including review, field accuracy, the share needing a human check and any incorrect totals that slip through.
+
+**The outcome we’re aiming for** is less time spent retyping figures while your team retains control over exceptions and payment decisions. At the end of a pilot, you’d have a sample output, a comparison with your current process and a recommendation on where automation is worth pursuing.
+
+## Technical reference
+
+<details>
+<summary>Run the demo locally and inspect the sample records</summary>
 
 Use Python 3.11+ in a virtual environment. The app has one Python runtime dependency. Install Tesseract with English data separately if you need scanned pages.
 
@@ -58,7 +76,10 @@ Open http://127.0.0.1:3000. The first sample is a fictional [one-page quote](eva
 | Revised sample | 115.00 on 1 | 115.00 | 115.00 | Totals match |
 | Wayfinding panels | 1,419.79 on 2 | 1419.79 | 1419.79 | Totals match |
 
-## Boundaries
+</details>
+
+<details>
+<summary>Data handling, optional AI review and extraction limits</summary>
 
 The synchronous Python server reads uploads in memory. It has no upload history or login. Keep it on a trusted machine. On a hosted preview, the server runs on that Cloud machine, so use fictional PDFs. The exported JSON contains document text.
 
@@ -66,7 +87,12 @@ Local extraction works without credentials. For optional live review, set the se
 
 The parser targets simple English NZD-style quotes. A bare dollar sign or number relies on this assumption. Currency and adjustment keywords are conservative heuristics. The parser does not assess expiry relative to today, calculate tax rates or validate line items. Partial scans on text-heavy pages can be missed. An arithmetic match never approves payment.
 
-## Verify
+QuoteTrace attempts English OCR when a page contains fewer than 20 non-whitespace characters. With explicit consent, Gemini receives page images, text and local extraction results for up to the first three pages. The demo tests use simulated Gemini responses.
+
+</details>
+
+<details>
+<summary>Run the tests and reproduce the measurements</summary>
 
 ```sh
 python -m unittest -v
@@ -80,3 +106,5 @@ python benchmark.py payments
 For the separate Chromium check, install Playwright and use a system Chromium or run `python -m playwright install chromium`. Then run `python browser_check.py`. Only the Gemini HTTP transport is mocked.
 
 See the [feature map](docs/FEATURES.md), [evaluation guide](eval/README.md), [glossary](GLOSSARY.md) and [measured results](docs/AUDIT.md). This rebuild defines its own version 1 export. The original v3 files and pins were unavailable for comparison.
+
+</details>
