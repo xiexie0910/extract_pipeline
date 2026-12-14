@@ -8,6 +8,17 @@ Start with the [seven-slide overview](presentation/QuoteTrace.pdf). For the side
 
 ## How the pipeline works
 
+```mermaid
+flowchart LR
+    A["Upload quote PDF"] --> B["Extract quote details"]
+    B --> C{"Do the totals match?"}
+    C -->|"Yes"| D["Keep the accepted total"]
+    C -->|"Mismatch or missing data"| E["Flag for review and leave accepted total blank"]
+    D --> F["Download JSON record"]
+    E --> F
+    F -.-> G["Sample Excel mapping"]
+```
+
 1. **Read the quote.** Upload a PDF. QuoteTrace reads the text and looks for the supplier, quote reference, expiry date, subtotal, tax and printed total.
 2. **Check the figures.** The app compares the printed total with the subtotal plus tax. Select a page reference to see where a value came from. If the numbers disagree, the app flags the quote for review.
 3. **Export the result.** Download a structured record with the extracted values, page references and any review flags. The demo maps those records to Excel. In a pilot, we can agree on the columns your team needs and test a handoff to an existing workflow.
